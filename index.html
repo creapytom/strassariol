@@ -242,6 +242,7 @@ nav .ti{font-size:19px}
 <section class="wrap sec"><div class="sh"><h2 data-i="s_theme"></h2><p data-i="s_theme_p"></p></div><div class="themes" id="themes"></div></section>
 <section class="wrap sec"><div class="sh"><h2 data-i="s_next"></h2><a href="#calendario" data-i="see_cal"></a></div><div class="weeks" id="weeks"></div></section>
 <section class="wrap sec"><div class="sh"><h2 data-i="s_prov"></h2><a href="#mappa" data-i="see_map"></a></div><div class="provgrid"><div class="minimap" id="minimap"></div><div class="provlist" id="provlist"></div></div></section>
+<section class="wrap sec" id="sec-mine" hidden><div class="sh"><h2 data-i="s_mine"></h2><p data-i="s_mine_p"></p></div><div id="mynotes"></div></section>
 <section class="wrap sec"><div class="sh"><h2 data-i="s_notes"></h2></div><div id="notes"></div></section>
 </main>
 
@@ -281,6 +282,10 @@ summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weig
 <div class="grp"><p class="lab" data-i="stalls"></p><div class="chips" id="f-stand"></div></div>
 <div class="grp"><p class="lab" data-i="province"></p><div class="chips" id="f-prov"></div></div>
 <div class="grp"><p class="lab" data-i="size"></p><select id="f-dim"><option value="" data-i="all_f"></option><option value="piccolo" data-i="size_s"></option><option value="medio" data-i="size_m"></option><option value="grande" data-i="size_l"></option></select></div>
+<div class="grp" id="g-mine"><p class="lab" data-i="f_mine_h"></p>
+<label class="chk"><input type="checkbox" id="f-miei"> <span data-i="f_mine"></span></label>
+<label class="chk"><input type="checkbox" id="f-pref"> <span data-i="f_fav"></span></label>
+<div class="nbio"><button class="btn o sm" id="nb-exp"><i class="ti ti-download" aria-hidden="true"></i><span data-i="exp"></span></button><button class="btn o sm" id="nb-imp"><i class="ti ti-upload" aria-hidden="true"></i><span data-i="imp"></span></button><input type="file" id="nb-file" accept=".json,application/json" hidden></div></div>
 <details id="more"><summary data-i="more"></summary>
 <div class="grp"><p class="lab" data-i="day"></p><select id="f-giorno"><option value="" data-i="day_all"></option><option value="dom" data-i="day_sun"></option><option value="sab" data-i="day_sat"></option></select></div>
 <p class="lab" style="margin-top:12px" data-i="from_visits"></p>
@@ -321,7 +326,7 @@ summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weig
 <main class="content">
 <section id="p-esplora" data-ia="results">
 <div class="bar"><span class="n" id="count" aria-live="polite"></span>
-<select id="f-sort" data-ia="sort"><option value="auto" data-i="sort_auto"></option><option value="voto" data-i="sort_voto"></option><option value="data" data-i="sort_data"></option><option value="grandi" data-i="sort_big"></option></select></div>
+<select id="f-sort" data-ia="sort"><option value="auto" data-i="sort_auto"></option><option value="voto" data-i="sort_voto"></option><option value="data" data-i="sort_data"></option><option value="grandi" data-i="sort_big"></option><option value="mio" data-i="sort_mio"></option></select></div>
 <p class="src" data-i="src"></p>
 <div class="list" id="list"></div>
 </section>
@@ -453,6 +458,77 @@ blockquote{margin:0 0 12px;padding:14px 18px;border-left:4px solid var(--y);back
 .menu a:hover,.menu button:hover{background:var(--card2)}
 .menu .ti{font-size:20px;color:var(--acc);margin-top:1px}
 .menu small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+
+.mine{border-color:color-mix(in srgb,var(--y) 60%,var(--line));background:color-mix(in srgb,var(--y) 8%,var(--card))}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mh h3{display:flex;align-items:center;gap:8px;margin:0;font-size:18px}
+.mine h3 .ti,.mybadge .ti,.t.me .ti{color:var(--y)}
+.priv{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px;margin:4px 0 12px}
+.fav{width:46px;height:46px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:22px;color:var(--mut);display:flex;align-items:center;justify-content:center;transition:transform .15s}
+.fav:active{transform:scale(.92)}
+.fav.on{color:#c2456b;border-color:#c2456b;background:color-mix(in srgb,#c2456b 10%,var(--card))}
+.here{width:100%;justify-content:center;text-align:center}
+.here.done{border-color:var(--ok);color:var(--ok)}
+.mv{color:var(--mut);font-size:13px;margin:6px 0 4px;text-align:center}
+.mlab{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:16px 0 8px}
+.mlab small{display:block;color:var(--mut);font-size:12.5px;font-weight:400}
+.msc{font-size:28px;font-weight:700;color:var(--acc);line-height:1}
+.vrow{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+@media(max-width:520px){.vrow{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}}
+.vn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;font-size:15px;padding:0;color:var(--ink)}
+.vn.in{background:var(--accbg);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.vn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.calc{font-weight:600;color:var(--acc);margin:8px 0 0;font-size:14px}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ms{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:7px 9px;min-height:50px;cursor:pointer;color:var(--ink)}
+.ms>.ti{font-size:20px;color:var(--mut);flex:none}
+.ms .msn{flex:1;min-width:0;font-size:13px;font-weight:600;line-height:1.15}
+.ms .msl{flex:none;width:72px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.ms small{display:block;font-weight:400;color:var(--mut);font-size:11.5px;white-space:nowrap}
+.ms .msl .dots{display:flex;justify-content:center}
+.ms .dots{color:var(--line);flex:none}.ms .dots i{width:7px;height:7px;margin-right:1px}
+.ms.l1 .dots,.ms.l1>.ti{color:var(--ink)}
+.ms.l2{border-color:var(--mid);background:var(--midbg)}.ms.l2 .dots,.ms.l2>.ti,.ms.l2 small{color:var(--mid)}
+.ms.l3{border-color:var(--ok);background:var(--okbg)}.ms.l3 .dots,.ms.l3>.ti,.ms.l3 small{color:var(--ok)}
+@media(max-width:520px){
+.sgrid{grid-template-columns:minmax(0,1fr);gap:8px}
+.ms{min-height:58px;padding:10px 14px;gap:14px;border-radius:14px}
+.ms>.ti{font-size:24px}
+.ms .msn{font-size:16px}
+.ms .msl{width:92px}
+.ms small{font-size:13.5px}
+.ms .dots i{width:9px;height:9px;margin-right:2px}
+.mlab{margin-top:22px}
+}
+#my-nota{width:100%;min-height:88px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);resize:vertical}
+.mdet{border-top:1px dashed var(--line);margin-top:14px}
+.mdet summary{gap:8px;color:var(--acc)}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:600}
+.dr:last-child{border-bottom:0}
+.dr output{grid-row:1;grid-column:2;text-align:right;font-weight:700;font-size:17px;color:var(--acc);min-width:24px}
+.dr.z output{color:var(--mut)}
+.dr.z input::-webkit-slider-thumb{background:var(--mut)}
+.dr.z input::-moz-range-thumb{background:var(--mut)}
+.dr input{grid-column:1/-1;width:100%;height:44px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;touch-action:pan-y}
+.dr input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}
+.dr input::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}
+.dr input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:var(--acc);border:4px solid var(--card);box-shadow:0 1px 4px rgb(0 0 0/.3)}
+.dr input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--acc);border:4px solid var(--card);box-shadow:0 1px 4px rgb(0 0 0/.3)}
+.dr input:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+.saved{font-size:12px;font-weight:600;color:var(--ok);opacity:0;transition:opacity .3s}.saved.on{opacity:1}
+.qr{display:flex;gap:16px;align-items:center}
+.qrc{width:132px;height:132px;flex:none;background:#f8f1e2;border-radius:12px;padding:8px}
+.qrc img,.qrc canvas{width:100%!important;height:100%!important;display:block}
+.qr h3{display:flex;align-items:center;gap:6px}
+.mybadge{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--y) 24%,var(--card));padding:3px 8px;border-radius:999px;white-space:nowrap}
+.ds .mybadge{display:flex}
+.t.me{display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--y) 26%,var(--card));color:var(--ink)}
+.t.me .ti-heart-filled{color:#c2456b}
+.cs b.myb{color:var(--ink);background:color-mix(in srgb,var(--y) 26%,var(--card));padding:2px 10px;border-radius:10px}
+.nbio{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
+.lnk{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;min-height:44px;padding:0;font-size:16px;display:inline-flex;align-items:center;gap:6px}
+#mynotes .list{margin-bottom:4px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -605,7 +681,7 @@ const notaOf=m=>L==='en'?(NOTE_EN[m.id]||''):m.nota;
 const lvl=()=>['',t('lv1'),t('lv2'),t('lv3')],lvc=['','','mid','ok'];
 const dotsHtml=v=>'<span class="dots">'+[1,2,3].map(i=>`<i${i>v?' class="e"':''}></i>`).join('')+'</span>';
 
-const DEF={quando:'tutte',mese:'',stand:'',prov:[],dim:'',giorno:'',cibo:false,park:false,min:0,davis:true,sort:'auto'};
+const DEF={quando:'tutte',mese:'',stand:'',prov:[],dim:'',giorno:'',cibo:false,park:false,min:0,davis:true,sort:'auto',miei:false,pref:false};
 let F={...DEF};
 try{const s=JSON.parse(localStorage.getItem('mv-filtri-2')||'null');if(s)F={...DEF,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem('mv-filtri-2',JSON.stringify(F))}catch(e){}};
@@ -616,7 +692,7 @@ function toHash(){
   if(F.stand)t.push('s',F.stand);
   for(const p of F.prov)t.push(p.toLowerCase());
   if(F.dim)t.push(F.dim);if(F.giorno)t.push(F.giorno);
-  if(F.cibo)t.push('cibo');if(F.park)t.push('park');
+  if(F.cibo)t.push('cibo');if(F.park)t.push('park');if(F.miei)t.push('miei');if(F.pref)t.push('pref');
   if(F.min>0)t.push('v'+Math.round(F.min*10));
   if(!F.davis)t.push('visitati');
   if(F.sort!=='auto')t.push('o',F.sort);
@@ -632,7 +708,7 @@ function fromHash(h){
     else if(PROV[x.toUpperCase()])N.prov.push(x.toUpperCase());
     else if(['piccolo','medio','grande'].includes(x))N.dim=x;
     else if(x==='dom'||x==='sab')N.giorno=x;
-    else if(x==='cibo'||x==='park')N[x]=true;
+    else if(x==='cibo'||x==='park'||x==='miei'||x==='pref')N[x]=true;
     else if(/^v\d+$/.test(x))N.min=+x.slice(1)/10;
     else if(x==='visitati')N.davis=false;
   }
@@ -645,7 +721,7 @@ function monthOpts(){return months.map(d=>`<option value="${ym(d)}">${monthName(
 function fillMonths(){for(const id of['#f-mese','#c-mese']){const el=$(id),v=el.value;el.innerHTML=monthOpts();if(v)el.value=v}}
 
 const visitBased=()=>F.stand||F.cibo||F.park||F.min>0;
-const baseOk=m=>(F.davis||m.stato==='visitato')&&(!F.stand||m.stand[F.stand])&&(!F.prov.length||F.prov.includes(m.prov))&&(!F.dim||dim(m)===F.dim)&&(!F.giorno||m.g===F.giorno)&&(!F.cibo||(m.voti&&m.voti.cibo>=7))&&(!F.park||(m.voti&&m.voti.parcheggio>=7))&&(!(F.min>0)||m.score>=F.min);
+const baseOk=m=>(F.davis||m.stato==='visitato'||inMine(m))&&(!F.miei||inMine(m))&&(!F.pref||(NB[m.id]&&NB[m.id].fav))&&(!F.stand||m.stand[F.stand]||(NB[m.id]&&NB[m.id].stand[F.stand]>0))&&(!F.prov.length||F.prov.includes(m.prov))&&(!F.dim||dim(m)===F.dim)&&(!F.giorno||m.g===F.giorno)&&(!F.cibo||(m.voti&&m.voti.cibo>=7))&&(!F.park||(m.voti&&m.voti.parcheggio>=7))&&(!(F.min>0)||m.score>=F.min);
 function whenOk(m){
   if(F.quando==='questa')return inWeekend(m,thisSun);
   if(F.quando==='prossima')return inWeekend(m,nextSun);
@@ -656,13 +732,13 @@ const filtered=skipWhen=>M.filter(m=>baseOk(m)&&(skipWhen||whenOk(m)));
 function sorted(list){
   const by=F.sort==='auto'?(F.stand?'stand':'voto'):F.sort;
   const sc=m=>m.score??-1,nd=(a,b)=>(a.next||Infinity)-(b.next||Infinity);
-  return list.sort((a,b)=>by==='data'?nd(a,b):by==='grandi'?(b.post-a.post):by==='stand'?((b.stand[F.stand]-a.stand[F.stand])||(sc(b)-sc(a))):((sc(b)-sc(a))||nd(a,b)));
+  return list.sort((a,b)=>by==='data'?nd(a,b):by==='mio'?(((myScore(b.id)??-1)-(myScore(a.id)??-1))||nd(a,b)):by==='grandi'?(b.post-a.post):by==='stand'?((b.stand[F.stand]-a.stand[F.stand])||(sc(b)-sc(a))):((sc(b)-sc(a))||nd(a,b)));
 }
 function chipRow(el,items,isOn,onClick,dotOf){
   el.innerHTML=items.map(([v,l])=>`<button class="chip" data-v="${esc(v)}" aria-pressed="${isOn(v)}"${dotOf?` style="--c:${dotOf(v)}"`:''}>${dotOf?'<span class="dot"></span>':''}${esc(l)}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('.chip');if(b){onClick(b.dataset.v);renderAll()}};
 }
-const scoreHtml=m=>m.score!=null?`<b>${m.score.toFixed(1)}</b><small>${t('out10')}</small>`:`<span class="dv">${t('to_visit')}</span>`;
+const scoreHtml=m=>{if(m.score!=null)return `<b>${m.score.toFixed(1)}</b><small>${t('out10')}</small>`;const ms=myScore(m.id);return ms!=null?`<b class="myb">${numTxt(ms)}</b><small>${t('my_vote')}</small>`:`<span class="dv">${t('to_visit')}</span>`};
 function card(m,i){
   const todo=m.stato!=='visitato',lv=lvl();
   const top=Object.entries(m.stand).sort((a,b)=>b[1]-a[1]).slice(0,3);
@@ -673,7 +749,7 @@ function card(m,i){
 <span class="th">${m.prov}</span>
 <span class="cb"><span class="ct">${esc(nmOf(m))}</span><span class="cm">${esc(qOf(m))}</span>
 <span class="cn"><i class="ti ti-calendar-event" aria-hidden="true"></i>${m.next?t('next')+fmt(m.next):t('no_next')}</span>
-<span class="tags">${tags.join('')}</span></span>
+<span class="tags">${mineTags(m)}${tags.join('')}</span></span>
 <span class="cs">${scoreHtml(m)}</span></button>`;
 }
 
@@ -686,9 +762,9 @@ function renderFilters(){
   $('#f-mese').hidden=F.quando!=='mese';$('#f-mese').value=F.mese||ym(today);
   $('#g-quando').hidden=view==='calendario';
   $('#f-dim').value=F.dim;$('#f-giorno').value=F.giorno;$('#f-sort').value=F.sort;
-  for(const k of['cibo','park','davis'])$('#f-'+k).checked=F[k];
+  for(const k of['cibo','park','davis','miei','pref'])$('#f-'+k).checked=F[k];
   $('#f-min').value=F.min;$('#minv').textContent=F.min;
-  const n=(F.quando!=='tutte')+!!F.stand+F.prov.length+!!F.dim+!!F.giorno+F.cibo+F.park+(F.min>0)+!F.davis;
+  const n=(F.quando!=='tutte')+!!F.stand+F.prov.length+!!F.dim+!!F.giorno+F.cibo+F.park+(F.min>0)+!F.davis+F.miei+F.pref;
   $('#fcount').hidden=!n;$('#fcount').textContent=n;
 }
 function renderList(){
@@ -798,12 +874,13 @@ $('#f-dim').onchange=e=>{F.dim=e.target.value;renderAll()};
 $('#f-giorno').onchange=e=>{F.giorno=e.target.value;renderAll()};
 $('#f-sort').onchange=e=>{F.sort=e.target.value;renderAll()};
 $('#f-min').oninput=e=>{F.min=+e.target.value;renderAll()};
-for(const k of['cibo','park','davis'])$('#f-'+k).onchange=e=>{F[k]=e.target.checked;renderAll()};
+for(const k of['cibo','park','davis','miei','pref'])$('#f-'+k).onchange=e=>{F[k]=e.target.checked;renderAll()};
 $('#reset').onclick=()=>{F={...DEF};renderAll()};
 $('#ftog').onclick=()=>{const o=$('#side').classList.toggle('open');$('#ftog').setAttribute('aria-expanded',o)};
 $('#lang').onchange=e=>{L=e.target.value;LOC=L==='en'?'en-GB':'it-IT';try{localStorage.setItem('mv-lang',L)}catch(err){}renderStatic();renderHome();renderWeekend();renderAll();if(openM)drawer(openM)};
 
-const DL={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));const el=document.createElement('a');el.href=u;el.download=filename;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
+let DL={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.ics')?'text/calendar':'application/json'}));const el=document.createElement('a');el.href=u;el.download=filename;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
+try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{if(d){DL=d;if(openM)drawer(openM)}}).catch(()=>{})}catch(e){}
 function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),3200)}
 const p2=n=>String(n).padStart(2,'0');
 const icsD=(d,h,mi)=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}T${p2(h)}${p2(mi)}00`;
@@ -840,7 +917,7 @@ function drawer(m){
   const nota=notaOf(m);
   const lastV=m.ultima?new Date(+m.ultima.split('-')[0],+m.ultima.split('-')[1]-1,1).toLocaleDateString(LOC,{month:'long',year:'numeric'}):'';
   $('#drawer').innerHTML=`<div class="dtop"><button class="ib" id="dclose" aria-label="${t('close')}"><i class="ti ti-x" aria-hidden="true"></i></button></div>
-<div class="dh" style="--c:${PC[m.prov]}"><span class="th">${m.prov}</span><div><h2>${esc(nmOf(m))}</h2><div class="cm">${t('prov_of',provName(m.prov))}</div></div><div class="ds">${m.score!=null?`<b>${m.score.toFixed(1)}</b><small>${t('out10')}</small>`:`<span class="dv">${t('to_visit')}</span>`}</div></div>
+<div class="dh" style="--c:${PC[m.prov]}"><span class="th">${m.prov}</span><div><h2>${esc(nmOf(m))}</h2><div class="cm">${t('prov_of',provName(m.prov))}</div></div><div class="ds">${m.score!=null?`<b>${m.score.toFixed(1)}</b><small>${t('out10')}</small>`:`<span class="dv">${t('to_visit')}</span>`}${myBadge(m)}</div></div>
 ${m.consiglio?`<blockquote>${esc(L==='en'&&m.consiglio_en?m.consiglio_en:m.consiglio)}</blockquote>`:''}
 <div class="acts"><a class="btn" href="${maps}" target="_blank" rel="noopener"><i class="ti ti-navigation" aria-hidden="true"></i>${t('directions')}</a>
 ${dates.length?`<details class="addcal"><summary class="btn o"><i class="ti ti-calendar-plus" aria-hidden="true"></i>${t('addcal')}<i class="ti ti-chevron-down" aria-hidden="true"></i></summary>
@@ -857,8 +934,9 @@ ${nota?`<div class="ir"><i class="ti ti-info-circle" aria-hidden="true"></i><spa
 <div class="dbox"><h3>${t('upcoming')}</h3><ul class="dl">${dates.map(d=>`<li>${d.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</li>`).join('')||`<li>${t('none')}</li>`}</ul></div>
 ${todo?'':`<div class="dbox"><h3>${t('ratings')}</h3><div class="sub"><span>${t('goods')}</span><span>${avg(0,4)}</span></div>${rows(0,4)}<div class="sub" style="margin-top:12px"><span>${t('exp')}</span><span>${avg(4,8)}</span></div>${rows(4,8)}</div>`}
 <div class="dbox"><h3>${t('stalls')}</h3>${se.length?`<div class="sp">${se.map(([k,v])=>`<span class="t ${lvc[v]}" title="${lv[v]}">${esc(stName(k))} ${dotsHtml(v)}</span>`).join('')}</div>`:`<p class="foot" style="margin:0">${t('st_after')}</p>`}</div>
+<div id="mine"></div>
 <p class="foot">${todo?t('not_visited'):t('visited',m.visite,lastV)}${t('foot')}</p>`;
-  $('#dclose').onclick=closeDrawer;
+  $('#dclose').onclick=closeDrawer;renderMine(m);
   if(DL){$('#ics1').onclick=()=>saveIcs(m,false);$('#ics2').onclick=()=>saveIcs(m,true)}
   const ac=$('.addcal');if(ac)ac.querySelector('.menu').addEventListener('click',e=>{if(e.target.closest('a,button'))ac.open=false});
 }
@@ -916,7 +994,7 @@ $('#h-go').onclick=()=>{F={...DEF,prov:H.where?[H.where]:[],stand:H.what};if(H.w
 function goF(o){F={...DEF,...o};location.hash=toHash()}
 function renderMode(){const d=document.documentElement.dataset.mode==='dark';const b=$('#mode');b.innerHTML=`<i class="ti ${d?'ti-sun':'ti-moon'}" aria-hidden="true"></i>`;b.setAttribute('aria-label',t(d?'mode_light':'mode_dark'));b.title=t(d?'mode_light':'mode_dark');b.setAttribute('aria-pressed',d)}
 $('#mode').onclick=()=>{const r=document.documentElement;if(r.dataset.mode==='dark')delete r.dataset.mode;else r.dataset.mode='dark';try{localStorage.setItem('mv-mode',r.dataset.mode||'light')}catch(e){}renderMode()};
-function renderHome(){renderMode();
+function renderHome(){renderMode();renderMyHome();
   $('#h-sub').textContent=t('h_sub',M.length);
   renderSentence();
   const it=weekendItems(thisSun);
@@ -934,7 +1012,7 @@ function renderHome(){renderMode();
 <div class="flist rise" style="--i:2">${others.slice(0,6).map(([d,m])=>`<a href="#m-${esc(m.id)}"><span class="fd">${d.toLocaleDateString(LOC,{weekday:'short',day:'numeric'})}</span><span class="fn">${esc(nmOf(m))}</span><span class="fp"><span class="dot" style="--c:${PC[m.prov]}"></span>${provName(m.prov)} · ${t('pitches',m.post)}</span></a>`).join('')}${others.length>6?`<button class="more" id="feat-more">${t('feat_all',it.length)} <i class="ti ti-arrow-right" aria-hidden="true"></i></button>`:''}</div>`;
     const fmb=$('#feat-more');if(fmb)fmb.onclick=()=>goF({quando:'questa'});
   }
-  $('#themes').innerHTML=Object.keys(ST).map((k,i)=>{const n=M.filter(m=>m.stand[k]).length;return `<button class="theme rise" style="--i:${i}" data-s="${k}"><i class="ti ${ICON[k]}" aria-hidden="true"></i><span><b>${esc(stName(k))}</b><small>${n?t('markets',n):t('soon')}</small></span></button>`}).join('');
+  $('#themes').innerHTML=Object.keys(ST).map((k,i)=>{const n=M.filter(m=>m.stand[k]||(NB[m.id]&&NB[m.id].stand[k]>0)).length;return `<button class="theme rise" style="--i:${i}" data-s="${k}"><i class="ti ${ICON[k]}" aria-hidden="true"></i><span><b>${esc(stName(k))}</b><small>${n?t('markets',n):t('soon')}</small></span></button>`}).join('');
   $('#themes').onclick=e=>{const b=e.target.closest('.theme');if(b)goF({stand:b.dataset.s})};
   let wk='';
   for(let k=1;k<=4;k++){
@@ -953,6 +1031,174 @@ function renderHome(){renderMode();
 }
 
 $('#notes').onclick=e=>{const c=e.target.closest('.card');if(c)openId(c.dataset.id)};
+
+Object.assign(T,{
+s_notes:['Dal taccuino di Strassariol',"From Strassariol's notebook"],
+my_title:['Il mio taccuino','My notebook'],
+my_private:['Visibile solo a te, su questo dispositivo','Only visible to you, on this device'],
+my_here:['Sono qui oggi','I am here today'],
+my_here_today:["Oggi c'è il mercatino: segna la visita",'The market is on today: log your visit'],
+my_here_done:['Visita di oggi registrata · tocca per annullare',"Today's visit logged · tap to undo"],
+my_visit_logged:['Visita registrata','Visit logged'],
+my_visits:[(n,d)=>`${n===1?'1 visita':n+' visite'} · ultima: ${d}`,(n,d)=>`${n===1?'1 visit':n+' visits'} · last: ${d}`],
+my_novisit:['Non ancora visitato da te','Not visited by you yet'],
+my_vote:['Il mio voto','My rating'],my_vote_h:['Tocca un numero da 1 a 10','Tap a number from 1 to 10'],
+my_stalls:['Le bancarelle che ho visto','Stalls I saw'],
+my_stalls_h:["Tocca per cambiare: non c'è, presente, buono, eccellente",'Tap to change: none, some, good, excellent'],
+my_lv0:["non c'è",'none'],
+my_note:['Le mie note','My notes'],my_note_ph:['Cosa hai trovato, a che ora conviene andare, dove parcheggiare…','What you found, best time to go, where to park…'],
+my_det:['Aggiungi dettagli','Add details'],
+my_det_h:['Facoltativo: se li compili, il tuo voto si calcola da qui con gli stessi pesi di Strassariol.','Optional: if you fill these in, your rating is worked out from them with the same weights Strassariol uses.'],
+my_calc:[v=>'Calcolato dai dettagli: '+v,v=>'Worked out from details: '+v],
+my_saved:['Salvato','Saved'],
+my_fav_add:['Aggiungi ai preferiti','Add to favourites'],my_fav_rm:['Togli dai preferiti','Remove from favourites'],
+qr_title:['Valuta dal telefono','Rate it from your phone'],
+qr_text:['Inquadra il codice con la fotocamera: si apre questa scheda sul telefono, dove puoi salvare voto, bancarelle e note.','Scan the code with your camera: this page opens on your phone, where you can save your rating, stalls and notes.'],
+mine_tag:[v=>'Il mio voto: '+v,v=>'My rating: '+v],
+f_mine_h:['Il mio taccuino','My notebook'],f_mine:['Solo i miei mercatini','Only my markets'],f_fav:['Solo i preferiti','Favourites only'],
+sort_mio:['Ordina: il mio voto','Sort: my rating'],
+exp:['Esporta','Export'],imp:['Importa','Import'],
+exp_ok:[n=>`Taccuino esportato (${n} mercatini)`,n=>`Notebook exported (${n} markets)`],
+imp_ok:[n=>`Importati ${n} mercatini`,n=>`Imported ${n} markets`],
+imp_bad:['Questo file non sembra un taccuino di Strassariol.',"This file doesn't look like a Strassariol notebook."],
+exp_none:['Il taccuino è ancora vuoto.','The notebook is still empty.'],
+s_mine:['Il tuo taccuino','Your notebook'],
+s_mine_p:['Le tue valutazioni restano su questo dispositivo. Esportale ogni tanto per non perderle.','Your ratings stay on this device. Export them now and then so you do not lose them.'],
+mine_empty:['Al prossimo mercatino apri la sua scheda e tocca "Sono qui oggi": voti, bancarelle e note restano qui, solo per te.','At your next market open its page and tap "I am here today": ratings, stalls and notes stay here, just for you.'],
+mine_all:[n=>`Tutti i ${n} del tuo taccuino`,n=>`All ${n} in your notebook`],
+near:['Sono a un mercatino','I am at a market'],
+near_none:['Nessun mercatino in calendario qui vicino oggi.','No market on the calendar near you today.'],
+near_err:['Non riesco a leggere la posizione.','I cannot read your location.']
+});
+const SITE='https://strassariol.netlify.app/';
+const NB_KEY='strassariol-taccuino';
+let NB={};
+try{const o=JSON.parse(localStorage.getItem(NB_KEY)||'{}');if(o&&typeof o.items==='object')NB=o.items}catch(e){NB={}}
+const nbBlank=()=>({q:null,det:{},stand:{},nota:'',visite:[],fav:false,upd:0});
+const nbEmpty=e=>!e.q&&!Object.keys(e.det).length&&!Object.values(e.stand).some(v=>v>0)&&!String(e.nota||'').trim()&&!e.visite.length&&!e.fav;
+function nbGet(id){return NB[id]||(NB[id]=nbBlank())}
+function nbSave(){try{localStorage.setItem(NB_KEY,JSON.stringify({app:'strassariol',v:1,items:NB}))}catch(e){}}
+function nbTouch(id){const e=NB[id];if(!e)return;e.upd=Date.now();if(nbEmpty(e))delete NB[id];nbSave()}
+const inMine=m=>!!NB[m.id];
+const isoDay=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const numTxt=v=>v%1?v.toFixed(1):String(v);
+function myScore(id){
+  const e=NB[id];if(!e)return null;
+  const ks=VOCI.filter(([k])=>e.det[k]>0);
+  if(ks.length){const w=ks.reduce((s,v)=>s+v[3],0);return Math.round(ks.reduce((s,[k,,,wt])=>s+e.det[k]*wt,0)/w*10)/10}
+  return e.q||null;
+}
+function mineTags(m){
+  const e=NB[m.id];if(!e)return '';const sc=myScore(m.id);
+  return (sc!=null&&m.score!=null?`<span class="t me"><i class="ti ti-notebook" aria-hidden="true"></i>${t('mine_tag',numTxt(sc))}</span>`:'')+(e.fav?`<span class="t me" title="${t('my_fav_rm')}"><i class="ti ti-heart-filled" aria-hidden="true"></i></span>`:'');
+}
+function myBadge(m){const sc=myScore(m.id);return sc!=null?`<span class="mybadge"><i class="ti ti-notebook" aria-hidden="true"></i>${t('my_vote')} ${numTxt(sc)}</span>`:''}
+function loadQR(cb){if(window.QRCode)return cb();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';s.onload=cb;s.onerror=()=>{};document.head.appendChild(s)}
+function renderMine(m){
+  const el=$('#mine');if(!el)return;
+  if(!MOB){
+    el.innerHTML=`<div class="dbox mine qr"><div class="qrc" id="qrc" aria-hidden="true"></div><div><h3><i class="ti ti-device-mobile" aria-hidden="true"></i> ${t('qr_title')}</h3><p class="foot" style="margin:4px 0 0">${t('qr_text')}</p></div></div>`;
+    loadQR(()=>{const b=$('#qrc');if(b&&window.QRCode){b.innerHTML='';new QRCode(b,{text:SITE+'#m-'+m.id,width:240,height:240,colorDark:'#2b241b',colorLight:'#f8f1e2',correctLevel:QRCode.CorrectLevel.M})}});
+    return;
+  }
+  const e=NB[m.id]||nbBlank(),lv=lvl();
+  const isToday=nextDates(m,today,1).some(d=>+d===+today);
+  const here=e.visite.includes(isoDay(today));
+  const sc=myScore(m.id),hasDet=Object.keys(e.det).length>0;
+  const lastV=e.visite.length?new Date(e.visite[e.visite.length-1]+'T12:00').toLocaleDateString(LOC,{day:'numeric',month:'long',year:'numeric'}):'';
+  el.innerHTML=`<div class="dbox mine">
+<div class="mh"><h3><i class="ti ti-notebook" aria-hidden="true"></i>${t('my_title')} <span class="saved" id="my-saved">${t('my_saved')}</span></h3><button class="fav${e.fav?' on':''}" id="my-fav" aria-pressed="${e.fav}" aria-label="${t(e.fav?'my_fav_rm':'my_fav_add')}"><i class="ti ${e.fav?'ti-heart-filled':'ti-heart'}" aria-hidden="true"></i></button></div>
+<p class="priv"><i class="ti ti-lock" aria-hidden="true"></i>${t('my_private')}</p>
+<button class="btn${isToday&&!here?'':' o'} here${here?' done':''}" id="my-here"><i class="ti ${here?'ti-circle-check':'ti-map-pin-check'}" aria-hidden="true"></i>${here?t('my_here_done'):(isToday?t('my_here_today'):t('my_here'))}</button>
+<p class="mv">${e.visite.length?t('my_visits',e.visite.length,lastV):t('my_novisit')}</p>
+<div class="mlab"><span><b>${t('my_vote')}</b><small>${t('my_vote_h')}</small></span><span class="msc">${sc!=null?numTxt(sc):'–'}</span></div>
+<div class="vrow" role="group" aria-label="${t('my_vote')}">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="vn${e.q&&n<e.q?' in':''}" data-v="${n}" aria-pressed="${e.q===n}">${n}</button>`).join('')}</div>
+${hasDet?`<p class="calc">${t('my_calc',numTxt(sc))}</p>`:''}
+<div class="mlab"><span><b>${t('my_stalls')}</b><small>${t('my_stalls_h')}</small></span></div>
+<div class="sgrid">${Object.keys(ST).map(k=>{const v=e.stand[k]||0;return `<button class="ms l${v}" data-k="${k}" aria-label="${esc(stName(k))}: ${v?lv[v]:t('my_lv0')}"><i class="ti ${ICON[k]}" aria-hidden="true"></i><span class="msn">${esc(stName(k))}</span><span class="msl"><small>${v?lv[v]:t('my_lv0')}</small>${dotsHtml(v)}</span></button>`}).join('')}</div>
+<div class="mlab"><b>${t('my_note')}</b></div>
+<textarea id="my-nota" rows="3" placeholder="${t('my_note_ph')}" aria-label="${t('my_note')}">${esc(e.nota||'')}</textarea>
+<details class="mdet"${hasDet?' open':''}><summary><i class="ti ti-adjustments" aria-hidden="true"></i>${t('my_det')}</summary><p class="foot">${t('my_det_h')}</p>
+${VOCI.map(([k])=>`<label class="dr${e.det[k]?'':' z'}"><span>${vociName(k)}</span><input type="range" min="0" max="10" step="1" value="${e.det[k]||0}" data-d="${k}" aria-label="${vociName(k)}"><output>${e.det[k]||'–'}</output></label>`).join('')}</details>
+</div>`;
+}
+let savedT;
+function flashSaved(){const s=$('#my-saved');if(!s)return;s.classList.add('on');clearTimeout(savedT);savedT=setTimeout(()=>s.classList.remove('on'),1200)}
+function nbChanged(m,redraw){
+  nbTouch(m.id);
+  if(redraw){const d=$('#drawer'),st=d.scrollTop;renderMine(m);d.scrollTop=st}
+  const b=$('#drawer .ds');if(b){b.querySelector('.mybadge')?.remove();b.insertAdjacentHTML('beforeend',myBadge(m))}
+  flashSaved();renderAll();renderMyHome();
+}
+$('#drawer').addEventListener('click',e=>{
+  if(!openM||!MOB)return;const m=openM;
+  const v=e.target.closest('.vn');if(v){const n=+v.dataset.v,x=nbGet(m.id);x.q=x.q===n?null:n;nbChanged(m,true);return}
+  const s=e.target.closest('.ms');if(s){const x=nbGet(m.id),k=s.dataset.k;x.stand[k]=((x.stand[k]||0)+1)%4;if(!x.stand[k])delete x.stand[k];nbChanged(m,true);return}
+  if(e.target.closest('#my-fav')){const x=nbGet(m.id);x.fav=!x.fav;nbChanged(m,true);return}
+  if(e.target.closest('#my-here')){const x=nbGet(m.id),d=isoDay(today);if(x.visite.includes(d))x.visite=x.visite.filter(y=>y!==d);else{x.visite.push(d);x.visite.sort();toast(t('my_visit_logged'))}nbChanged(m,true)}
+});
+let notaT;
+$('#drawer').addEventListener('input',e=>{
+  if(!openM)return;const m=openM;
+  if(e.target.id==='my-nota'){const x=nbGet(m.id);x.nota=e.target.value.slice(0,2000);clearTimeout(notaT);notaT=setTimeout(()=>nbChanged(m,false),500);return}
+  const r=e.target.closest('input[data-d]');if(r){const x=nbGet(m.id),k=r.dataset.d,val=+r.value;if(val)x.det[k]=val;else delete x.det[k];r.nextElementSibling.textContent=val||'–';r.parentElement.classList.toggle('z',!val);
+    const sc=myScore(m.id);$('#drawer .msc').textContent=sc!=null?numTxt(sc):'–';
+    let c=$('#drawer .calc');const has=Object.keys(x.det).length;if(has){if(!c){$('#drawer .vrow').insertAdjacentHTML('afterend','<p class="calc"></p>');c=$('#drawer .calc')}c.textContent=t('my_calc',numTxt(sc))}else c?.remove();
+    clearTimeout(notaT);notaT=setTimeout(()=>nbChanged(m,false),300)}
+});
+async function nbExport(){
+  const n=Object.keys(NB).length;if(!n){toast(t('exp_none'));return}
+  const data=JSON.stringify({app:'strassariol',v:1,exported:new Date().toISOString(),items:NB},null,2);
+  try{await DL.save({filename:`strassariol-taccuino-${isoDay(today)}.json`,data});toast(t('exp_ok',n))}
+  catch(e){if(e&&e.code==='declined')return;toast(e&&e.code==='host_unavailable'?t('t_host'):t('t_un'))}
+}
+function nbImport(file){
+  const rd=new FileReader();
+  rd.onload=()=>{
+    let o;try{o=JSON.parse(rd.result)}catch(e){toast(t('imp_bad'));return}
+    if(!o||o.app!=='strassariol'||typeof o.items!=='object'){toast(t('imp_bad'));return}
+    let n=0;const ids=new Set(M.map(m=>m.id)),num=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b?v:null;
+    for(const[id,x]of Object.entries(o.items)){
+      if(!ids.has(id)||!x||typeof x!=='object')continue;
+      const c=nbBlank();c.q=num(x.q,1,10);
+      for(const[k]of VOCI){const v=num(x.det&&x.det[k],1,10);if(v)c.det[k]=v}
+      for(const k of Object.keys(ST)){const v=num(x.stand&&x.stand[k],1,3);if(v)c.stand[k]=v}
+      c.nota=typeof x.nota==='string'?x.nota.slice(0,2000):'';
+      c.visite=Array.isArray(x.visite)?[...new Set(x.visite.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)))].sort():[];
+      c.fav=x.fav===true;c.upd=Number(x.upd)||Date.now();
+      if(nbEmpty(c))continue;
+      if(!NB[id]||c.upd>=(NB[id].upd||0)){NB[id]=c;n++}
+    }
+    nbSave();toast(t('imp_ok',n));renderAll();renderMyHome();if(openM)drawer(openM);
+  };
+  rd.readAsText(file);
+}
+function nearMe(){
+  if(!navigator.geolocation){toast(t('near_err'));return}
+  navigator.geolocation.getCurrentPosition(p=>{
+    const here=[p.coords.latitude,p.coords.longitude],rad=x=>x*Math.PI/180;
+    const dist=(a,b)=>{const dl=rad(b[0]-a[0]),dn=rad(b[1]-a[1]),x=Math.sin(dl/2)**2+Math.cos(rad(a[0]))*Math.cos(rad(b[0]))*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+    const c=M.filter(m=>LL[m.id]&&nextDates(m,today,1).some(d=>+d===+today)).map(m=>[dist(here,LL[m.id]),m]).sort((a,b)=>a[0]-b[0]);
+    if(c.length&&c[0][0]<15)openId(c[0][1].id);else toast(t('near_none'));
+  },()=>toast(t('near_err')),{timeout:12000,maximumAge:300000});
+}
+function renderMyHome(){
+  const sec=$('#sec-mine');if(!sec)return;
+  const items=Object.entries(NB).filter(([id])=>M.some(m=>m.id===id)).sort((a,b)=>(b[1].upd||0)-(a[1].upd||0)).map(([id])=>M.find(m=>m.id===id));
+  sec.hidden=!items.length&&!MOB;
+  const acts=`<div class="nbio">${MOB?`<button class="btn" id="nb-near"><i class="ti ti-current-location" aria-hidden="true"></i>${t('near')}</button>`:''}<button class="btn o" id="nb-exp2"><i class="ti ti-download" aria-hidden="true"></i>${t('exp')}</button><button class="btn o" id="nb-imp2"><i class="ti ti-upload" aria-hidden="true"></i>${t('imp')}</button></div>`;
+  $('#mynotes').innerHTML=items.length?`<div class="list">${items.slice(0,4).map(card).join('')}</div>${items.length>4?`<p><button class="lnk" id="nb-all">${t('mine_all',items.length)} <i class="ti ti-arrow-right" aria-hidden="true"></i></button></p>`:''}${acts}`:`<div class="notes"><i class="ti ti-notebook" aria-hidden="true"></i><div class="nb"><p>${t('mine_empty')}</p>${acts}</div></div>`;
+}
+$('#mynotes').addEventListener('click',e=>{
+  if(e.target.closest('#nb-near'))return nearMe();
+  if(e.target.closest('#nb-exp2'))return nbExport();
+  if(e.target.closest('#nb-imp2'))return $('#nb-file').click();
+  if(e.target.closest('#nb-all'))return goF({miei:true});
+  const c=e.target.closest('.card');if(c)openId(c.dataset.id);
+});
+$('#nb-exp').onclick=nbExport;$('#nb-imp').onclick=()=>$('#nb-file').click();
+$('#nb-file').onchange=e=>{const f=e.target.files[0];if(f)nbImport(f);e.target.value=''};
+try{if('serviceWorker' in navigator&&/\.netlify\.app$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 function route(){
   const h=location.hash.slice(1)||'home';
