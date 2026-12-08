@@ -8,6 +8,8 @@
 const fs = require('fs'), path = require('path'), vm = require('vm');
 
 const SITE = 'https://strassariol.netlify.app';
+// Statistiche: codice GoatCounter (strassariol.goatcounter.com). Lascia vuoto per disattivarle.
+const GOAT = 'strassariol';
 const OUT = path.join(__dirname, 'dist');
 const ASSETS = ['dati.js', 'mappa.js', 'sw.js', 'manifest.webmanifest', 'icona.svg', 'icona-192.png', 'icona-512.png', 'apple-touch-icon.png', 'anteprima.png'];
 
@@ -66,7 +68,8 @@ function page({ l, url, alt, title, desc, page, art = '', intro = '' }) {
     .replace('<!--HEAD-->', head)
     .replace('<!--DIR-->', directory(l))
     .replace('<!--INTRO-->', intro)
-    .replace('<!--ART-->', art);
+    .replace('<!--ART-->', art)
+    .replace('<!--GC-->', GOAT ? `<script data-goatcounter="https://${GOAT}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>` : '');
   const file = path.join(OUT, url, 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, s);

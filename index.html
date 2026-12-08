@@ -545,6 +545,8 @@ blockquote{margin:0 0 12px;padding:14px 18px;border-left:4px solid var(--y);back
 .dir h3{font-size:15px;margin:0 0 6px}.dir h3 a{color:var(--ink)}.dir ul{list-style:none;margin:0;padding:0}.dir li a{color:var(--mut);text-decoration:none;font-size:14px;line-height:1.9}.dir li a:hover{color:var(--acc)}
 .pin{margin:0 0 16px}.pin h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px}.pin p{color:var(--mut);margin:0}
 .art{padding:8px 4px}.art h1{font-size:28px}
+.rep{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.rep summary{cursor:pointer;color:var(--acc);font-weight:600;display:inline-flex;align-items:center;gap:6px;min-height:40px;list-style:none}.rep summary::-webkit-details-marker{display:none}
+.rep form{display:grid;gap:10px;margin-top:8px}.rep label{display:grid;gap:4px;font-size:14px;font-weight:600}.rep select,.rep textarea,.rep input{font:inherit;font-weight:400;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}.rep .btn{justify-self:start;display:inline-flex;align-items:center;gap:6px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -556,6 +558,8 @@ blockquote{margin:0 0 12px;padding:14px 18px;border-left:4px solid var(--y);back
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" data-ia="drawer_aria" aria-hidden="true"><!--ART--></aside>
 <div class="toast" id="toast" role="status"></div>
+<form name="segnala" data-netlify="true" netlify-honeypot="bot" hidden><input name="mercatino"><input name="tipo"><textarea name="messaggio"></textarea><input name="email"><input name="pagina"><input name="bot"></form>
+<!--GC-->
 
 <script src="/dati.js"></script>
 <script src="/mappa.js"></script>
@@ -672,7 +676,7 @@ Object.assign(T,{
 f_type:['Tipologia','Type'],f_nodc:['Nascondi quelli da confermare','Hide unconfirmed markets'],
 ty_antiquariato:['Antiquariato','Antiques'],ty_vintage:['Vintage','Vintage'],ty_usato:['Usato e hobbisti','Second-hand and hobbyists'],
 dc:['da confermare','to be confirmed'],dc_long:['Da confermare: le fonti sono poche o non concordano. Verifica prima di partire.','To be confirmed: sources are few or disagree. Check before you go.'],
-merce:['Cosa trovi','What you\'ll find'],merce_g:['Indicazione generica: non abbiamo trovato fonti recenti con più dettagli.','General description: we found no recent source with more detail.'],hours_na:['Orari da verificare','Hours to be checked'],
+merce:['Cosa trovi','What you\'ll find'],rep:['Segnala un problema','Report a problem'],rep_h:['Data sbagliata, mercatino sospeso, orari cambiati? Scrivici: controlliamo e correggiamo.','Wrong date, market suspended, hours changed? Tell us: we check and fix it.'],rep_what:['Cosa non va','What is wrong'],rep_date:['Date sbagliate','Wrong dates'],rep_sospeso:['Mercatino sospeso o chiuso','Market suspended or closed'],rep_orari:['Orari','Opening hours'],rep_luogo:['Luogo','Location'],rep_altro:['Altro','Other'],rep_msg:['Dettagli','Details'],rep_mail:['La tua email (facoltativa, solo se vuoi una risposta)','Your email (optional, only if you want a reply)'],rep_send:['Invia segnalazione','Send report'],rep_ok:['Grazie! Segnalazione ricevuta.','Thank you! Report received.'],rep_err:['Invio non riuscito: riprova tra poco.','Could not send: please try again shortly.'],merce_g:['Indicazione generica: non abbiamo trovato fonti recenti con più dettagli.','General description: we found no recent source with more detail.'],hours_na:['Orari da verificare','Hours to be checked'],
 fo_regione:['calendario Regione Veneto 2026','Veneto Region calendar 2026'],fo_comune:['sito o regolamento del Comune','town council website or regulations'],fo_organizzatore:["sito dell'organizzatore",'organiser website'],fo_guida:['guide ai mercatini','market guides'],
 src:["Fonti: calendario 2026 dei mercatini dell'antiquariato e del collezionismo della Regione Veneto, siti di comuni e organizzatori, guide ai mercatini. Le date future sono calcolate dalla regola di ciascun mercatino.","Sources: Veneto Region 2026 calendar of antiques and collectors' markets, town and organiser websites, market guides. Future dates are worked out from each market's rule."],
 met_dp:["La base è il calendario ufficiale 2026 della Regione Veneto, controllato con i siti dei comuni, degli organizzatori e con le guide ai mercatini: dove le fonti non coincidono vale quella dell'organizzatore, e i mercatini segnalati da una sola fonte sono indicati come \"da confermare\". Le date sono calcolate dalla regola di ciascun mercatino (per esempio \"terza domenica, no agosto\"). Il numero di posteggi dà un'idea della dimensione prima della visita. I comuni a volte spostano o annullano un'edizione: prima di partire controlla sempre.","The starting point is the official 2026 calendar of the Veneto Region, cross-checked with town and organiser websites and market guides: where sources disagree the organiser wins, and markets listed by a single source are marked \"to be confirmed\". Dates are worked out from each market's rule (for example \"3rd Sunday, not in August\"). The number of pitches gives an idea of size before a visit. Towns sometimes move or cancel an edition: always check before you go."]
@@ -972,11 +976,22 @@ ${merceOf(m)?`<div class="dbox mer"><h3><i class="ti ti-shopping-bag" aria-hidde
 ${todo?'':`<div class="dbox"><h3>${t('ratings')}</h3><div class="sub"><span>${t('goods')}</span><span>${avg(0,4)}</span></div>${rows(0,4)}<div class="sub" style="margin-top:12px"><span>${t('exp')}</span><span>${avg(4,8)}</span></div>${rows(4,8)}</div>`}
 <div class="dbox"><h3>${t('stalls')}</h3>${se.length?`<div class="sp">${se.map(([k,v])=>`<span class="t ${lvc[v]}" title="${lv[v]}">${esc(stName(k))} ${dotsHtml(v)}</span>`).join('')}</div>`:`<p class="foot" style="margin:0">${t('st_after')}</p>`}</div>
 <div id="mine"></div>
-<p class="foot">${todo?t('not_visited'):t('visited',m.visite,lastV)}${t('foot',t('fo_'+m.fonte))}</p>`;
+<p class="foot">${todo?t('not_visited'):t('visited',m.visite,lastV)}${t('foot',t('fo_'+m.fonte))}</p>
+<details class="rep"><summary><i class="ti ti-flag" aria-hidden="true"></i>${t('rep')}</summary>
+<form id="rep-f"><p class="foot" style="margin:0 0 10px">${t('rep_h')}</p>
+<label>${t('rep_what')}<select name="tipo">${['date','sospeso','orari','luogo','altro'].map(k=>`<option value="${k}">${t('rep_'+k)}</option>`).join('')}</select></label>
+<label>${t('rep_msg')}<textarea name="messaggio" rows="3" required></textarea></label>
+<label>${t('rep_mail')}<input type="email" name="email" autocomplete="email"></label>
+<button class="btn" type="submit"><i class="ti ti-send" aria-hidden="true"></i>${t('rep_send')}</button></form></details>`;
   $('#dclose').onclick=closeDrawer;renderMine(m);
   if(DL){$('#ics1').onclick=()=>saveIcs(m,false);$('#ics2').onclick=()=>saveIcs(m,true)}
-  const ac=$('.addcal');if(ac)ac.querySelector('.menu').addEventListener('click',e=>{if(e.target.closest('a,button'))ac.open=false});
+  const ac=$('.addcal');if(ac)ac.querySelector('.menu').addEventListener('click',e=>{if(e.target.closest('a,button')){ac.open=false;track('calendario/'+m.id)}});
+  const dir=$('#drawer a[href*="google.com/maps"]');if(dir)dir.addEventListener('click',()=>track('indicazioni/'+m.id));
+  $('#rep-f').onsubmit=e=>{e.preventDefault();const f=e.target,bt=f.querySelector('button');bt.disabled=true;
+    const body=new URLSearchParams({'form-name':'segnala',mercatino:m.id+' ('+m.nome+')',tipo:f.tipo.value,messaggio:f.messaggio.value,email:f.email.value,pagina:location.href});
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).then(r=>{if(!r.ok)throw 0;f.reset();f.closest('details').open=false;toast(t('rep_ok'));track('segnalazione/'+m.id)}).catch(()=>toast(t('rep_err'))).finally(()=>{bt.disabled=false})};
 }
+function track(p){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:p,event:true})}catch(e){}}
 function openId(id){location.hash='m-'+id}
 function closeDrawer(){location.hash=back}
 $('#scrim').onclick=closeDrawer;
@@ -1251,7 +1266,7 @@ function route(){
   const h=location.hash.slice(1)||PAGE_START||'home';
   if(h.startsWith('m-')){
     const m=M.find(x=>x.id===h.slice(2));
-    if(m){const first=!openM;drawer(m);if(PAGE&&PAGE.m===m.id)addLD(m);$('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(first)setTimeout(()=>$('#dclose')?.focus(),60);return}
+    if(m){const first=!openM;drawer(m);if(PAGE&&PAGE.m===m.id)addLD(m);else if(first)track('scheda/'+m.id);$('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(first)setTimeout(()=>$('#dclose')?.focus(),60);return}
   }
   if(openM){openM=null;$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');document.body.style.overflow=''}
   if(h.startsWith('f-')&&h!==toHash())fromHash(h);
