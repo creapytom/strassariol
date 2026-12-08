@@ -12,9 +12,10 @@
 <meta property="og:url" content="https://strassariol.netlify.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ebe2ce">
-<link rel="icon" href="icona.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="/icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<!--HEAD-->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Strassariol">
@@ -328,6 +329,7 @@ summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weig
 </style>
 <main class="content">
 <section id="p-esplora" data-ia="results">
+<!--INTRO-->
 <div class="bar"><span class="n" id="count" aria-live="polite"></span>
 <select id="f-sort" data-ia="sort"><option value="auto" data-i="sort_auto"></option><option value="voto" data-i="sort_voto"></option><option value="data" data-i="sort_data"></option><option value="grandi" data-i="sort_big"></option><option value="mio" data-i="sort_mio"></option></select></div>
 <p class="src" data-i="src"></p>
@@ -538,19 +540,24 @@ blockquote{margin:0 0 12px;padding:14px 18px;border-left:4px solid var(--y);back
 .dcb{display:flex;gap:10px;align-items:flex-start;background:var(--midbg);color:var(--mid);border:1px dashed var(--mid);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600;font-size:14px}
 .dcb .ti{font-size:20px;flex:none}
 .mer h3{display:flex;align-items:center;gap:8px}.mer h3 .ti{font-size:18px}.mer p{margin:0;line-height:1.5}.mer p.foot{margin-top:8px}
+.dir{padding-top:8px}.dir h2{font-size:20px;margin:0 0 14px}.dir .dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 24px}
+.dir h3{font-size:15px;margin:0 0 6px}.dir h3 a{color:var(--ink)}.dir ul{list-style:none;margin:0;padding:0}.dir li a{color:var(--mut);text-decoration:none;font-size:14px;line-height:1.9}.dir li a:hover{color:var(--acc)}
+.pin{margin:0 0 16px}.pin h1{font-size:clamp(24px,4vw,34px);margin:0 0 6px}.pin p{color:var(--mut);margin:0}
+.art{padding:8px 4px}.art h1{font-size:28px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
+<!--DIR-->
 <footer class="ft"><div class="wrap fti">
 <div><a class="bm" href="#home"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M5 46 V22 A15 15 0 0 1 35 22 V46"/><path d="M12 46 V24 A8 8 0 0 1 28 24 V46"/><path d="M2 46 H38"/></svg>Strassariol</a><p data-i="foot_about"></p></div>
 <div class="ftl"><a href="#esplora" data-i="nav_all"></a><a href="#calendario" data-i="nav_cal"></a><a href="#mappa" data-i="nav_map"></a><a href="#metodo" data-i="howm"></a></div>
 <p class="ftsrc" data-i="src"></p></div></footer>
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" data-ia="drawer_aria" aria-hidden="true"></aside>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" data-ia="drawer_aria" aria-hidden="true"><!--ART--></aside>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="dati.js"></script>
-<script src="mappa.js"></script>
+<script src="/dati.js"></script>
+<script src="/mappa.js"></script>
 <script>
 {
 const ST={vinili:'Vinili',abiti:'Abbigliamento vintage',mobili:'Mobili e modernariato',libri:'Libri e fumetti',giochi:'Giocattoli e videogiochi',foto:'Foto ed elettronica',casa:'Oggettistica casa',gioielli:'Gioielli e orologi',colle:'Monete e francobolli',attrezzi:'Attrezzi'};
@@ -672,6 +679,7 @@ met_dp:["La base è il calendario ufficiale 2026 della Regione Veneto, controlla
 Object.assign(NOTE_EN,{piazzola:'If the last Sunday is Easter or Christmas, the market moves to the following Monday.',portobuffole:'Summer break to be checked: some sources say it is suspended in August only.',portogruaro:'Some sources mention a break in July and August: check before you go.','mestre-bricabrac':'Hours to be checked.',cittadella:'An online guide lists it as suspended (May 2026 update): check before you go.'});
 let L='it';
 try{const v=localStorage.getItem('mv-lang');if(v==='it'||v==='en')L=v;else if(!/^it/i.test(navigator.language||'it'))L='en'}catch(e){}
+const PAGE=window.PAGE||null;if(PAGE&&PAGE.lang)L=PAGE.lang;
 let LOC=L==='en'?'en-GB':'it-IT';
 const li=()=>L==='en'?1:0;
 function t(k,...a){const v=T[k][li()];return typeof v==='function'?v(...a):v}
@@ -705,6 +713,8 @@ const DEF={quando:'tutte',mese:'',stand:'',prov:[],dim:'',giorno:'',cibo:false,p
 let F={...DEF};
 try{const s=JSON.parse(localStorage.getItem('mv-filtri-2')||'null');if(s)F={...DEF,...s}}catch(e){}
 const save=()=>{try{localStorage.setItem('mv-filtri-2',JSON.stringify(F))}catch(e){}};
+if(PAGE&&PAGE.prov&&!location.hash)F={...DEF,prov:[PAGE.prov]};
+const PAGE_START=PAGE?(PAGE.m?'m-'+PAGE.m:PAGE.prov?toHash():''):'';
 function toHash(){
   const t=[];
   if(F.quando==='questa'||F.quando==='prossima')t.push(F.quando);
@@ -884,6 +894,7 @@ function renderStatic(){
 }
 
 function renderAll(){
+  const pi=document.getElementById('pintro');if(pi)pi.hidden=!(F.prov.length===1&&F.prov[0]===PAGE.prov);
   renderFilters();renderList();
   if(view==='calendario')renderCal();
   if(view==='mappa')renderMap();
@@ -900,7 +911,7 @@ $('#f-min').oninput=e=>{F.min=+e.target.value;renderAll()};
 for(const k of['cibo','park','davis','miei','pref','nodc'])$('#f-'+k).onchange=e=>{F[k]=e.target.checked;renderAll()};
 $('#reset').onclick=()=>{F={...DEF};renderAll()};
 $('#ftog').onclick=()=>{const o=$('#side').classList.toggle('open');$('#ftog').setAttribute('aria-expanded',o)};
-$('#lang').onchange=e=>{L=e.target.value;LOC=L==='en'?'en-GB':'it-IT';try{localStorage.setItem('mv-lang',L)}catch(err){}renderStatic();renderHome();renderWeekend();renderAll();if(openM)drawer(openM)};
+$('#lang').onchange=e=>{if(PAGE&&PAGE.alt&&PAGE.alt[e.target.value]){try{localStorage.setItem('mv-lang',e.target.value)}catch(err){}location.href=PAGE.alt[e.target.value]+location.hash;return}L=e.target.value;LOC=L==='en'?'en-GB':'it-IT';try{localStorage.setItem('mv-lang',L)}catch(err){}renderStatic();renderHome();renderWeekend();renderAll();if(openM)drawer(openM)};
 
 let DL={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.ics')?'text/calendar':'application/json'}));const el=document.createElement('a');el.href=u;el.download=filename;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
 try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{if(d){DL=d;if(openM)drawer(openM)}}).catch(()=>{})}catch(e){}
@@ -1223,13 +1234,23 @@ $('#mynotes').addEventListener('click',e=>{
 });
 $('#nb-exp').onclick=nbExport;$('#nb-imp').onclick=()=>$('#nb-file').click();
 $('#nb-file').onchange=e=>{const f=e.target.files[0];if(f)nbImport(f);e.target.value=''};
-try{if('serviceWorker' in navigator&&/\.netlify\.app$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+try{if('serviceWorker' in navigator&&/\.netlify\.app$/.test(location.hostname))navigator.serviceWorker.register('/sw.js').catch(()=>{})}catch(e){}
 
+function addLD(m){
+  if(m.dc||document.getElementById('ld-ev'))return;
+  const hm=(m.orari||'').match(/(\d{1,2})[:.](\d{2})/),st=hm?`T${hm[1].padStart(2,'0')}:${hm[2]}:00`:'';
+  const nm=L==='en'?`${nmOf(m)} – ${t('ty_'+m.tipo).toLowerCase()} market`:`Mercatino di ${m.nome} (${t('ty_'+m.tipo).toLowerCase()})`;
+  const ev=nextDates(m,today,3).map(d=>{const ds=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const tz=st?(d.getMonth()>=3&&d.getMonth()<=9?'+02:00':'+01:00'):'';return{'@context':'https://schema.org','@type':'Event',name:nm,startDate:ds+st+tz,eventStatus:'https://schema.org/EventScheduled',eventAttendanceMode:'https://schema.org/OfflineEventAttendanceMode',isAccessibleForFree:m.id!=='brugine',description:merceOf(m)||undefined,
+      location:{'@type':'Place',name:m.luogo,address:{'@type':'PostalAddress',addressLocality:m.comune.replace(/ \(.*\)|,.*$/,''),addressRegion:'Veneto',addressCountry:'IT'},...(typeof LL!=='undefined'&&LL[m.id]?{geo:{'@type':'GeoCoordinates',latitude:LL[m.id][0],longitude:LL[m.id][1]}}:{})},
+      url:location.origin+location.pathname}});
+  if(!ev.length)return;const sc=document.createElement('script');sc.type='application/ld+json';sc.id='ld-ev';sc.textContent=JSON.stringify(ev);document.head.appendChild(sc);
+}
 function route(){
-  const h=location.hash.slice(1)||'home';
+  const h=location.hash.slice(1)||PAGE_START||'home';
   if(h.startsWith('m-')){
     const m=M.find(x=>x.id===h.slice(2));
-    if(m){const first=!openM;drawer(m);$('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(first)setTimeout(()=>$('#dclose')?.focus(),60);return}
+    if(m){const first=!openM;drawer(m);if(PAGE&&PAGE.m===m.id)addLD(m);$('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';if(first)setTimeout(()=>$('#dclose')?.focus(),60);return}
   }
   if(openM){openM=null;$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');document.body.style.overflow=''}
   if(h.startsWith('f-')&&h!==toHash())fromHash(h);
