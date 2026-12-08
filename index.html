@@ -535,6 +535,7 @@ blockquote{margin:0 0 12px;padding:14px 18px;border-left:4px solid var(--y);back
 .t.ty{background:var(--accbg);color:var(--acc)}
 .dcb{display:flex;gap:10px;align-items:flex-start;background:var(--midbg);color:var(--mid);border:1px dashed var(--mid);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600;font-size:14px}
 .dcb .ti{font-size:20px;flex:none}
+.mer h3{display:flex;align-items:center;gap:8px}.mer h3 .ti{font-size:18px}.mer p{margin:0;line-height:1.5}.mer p.foot{margin-top:8px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:90vw}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -557,7 +558,7 @@ const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','ag
 
 
 
-const M=D.map(([id,comune,prov,luogo,q,r,orari,pp,ph,nota,x])=>({id,nome:comune,comune,prov,luogo,q,r,orari,pp,ph,post:((pp||0)+(ph||0))||((x&&x.esp)||0),tipo:(x&&x.tipo)||'antiquariato',fonte:(x&&x.fonte)||'regione',dc:!!(x&&x.dc),nota:nota||'',g:r.some(x=>x.dow===6)?'sab':'dom',voti:null,stand:{},consiglio:'',visite:0,ultima:'',stato:'da visitare'}));
+const M=D.map(([id,comune,prov,luogo,q,r,orari,pp,ph,nota,x])=>({id,nome:comune,comune,prov,luogo,q,r,orari,pp,ph,post:((pp||0)+(ph||0))||((x&&x.esp)||0),tipo:(x&&x.tipo)||'antiquariato',fonte:(x&&x.fonte)||'regione',dc:!!(x&&x.dc),nota:nota||'',merce:(typeof MERCE!=='undefined'&&MERCE[id])||null,g:r.some(x=>x.dow===6)?'sab':'dom',voti:null,stand:{},consiglio:'',visite:0,ultima:'',stato:'da visitare'}));
 for(const m of M)if(VIS[m.id])Object.assign(m,VIS[m.id],{stato:'visitato'});
 
 const $=s=>document.querySelector(s);
@@ -660,13 +661,13 @@ met_dp:["L'elenco viene dal calendario ufficiale 2026 della Regione Veneto. Le d
 Object.assign(T,{
 f_type:['Tipologia','Type'],f_nodc:['Nascondi quelli da confermare','Hide unconfirmed markets'],
 ty_antiquariato:['Antiquariato','Antiques'],ty_vintage:['Vintage','Vintage'],ty_usato:['Usato e hobbisti','Second-hand and hobbyists'],
-dc:['da confermare','to be confirmed'],dc_long:['Da confermare: lo segnala una sola fonte. Verifica prima di partire.','To be confirmed: only one source lists it. Check before you go.'],
-hours_na:['Orari da verificare','Hours to be checked'],
+dc:['da confermare','to be confirmed'],dc_long:['Da confermare: le fonti sono poche o non concordano. Verifica prima di partire.','To be confirmed: sources are few or disagree. Check before you go.'],
+merce:['Cosa trovi','What you\'ll find'],merce_g:['Indicazione generica: non abbiamo trovato fonti recenti con più dettagli.','General description: we found no recent source with more detail.'],hours_na:['Orari da verificare','Hours to be checked'],
 fo_regione:['calendario Regione Veneto 2026','Veneto Region calendar 2026'],fo_comune:['sito o regolamento del Comune','town council website or regulations'],fo_organizzatore:["sito dell'organizzatore",'organiser website'],fo_guida:['guide ai mercatini','market guides'],
 src:["Fonti: calendario 2026 dei mercatini dell'antiquariato e del collezionismo della Regione Veneto, siti di comuni e organizzatori, guide ai mercatini. Le date future sono calcolate dalla regola di ciascun mercatino.","Sources: Veneto Region 2026 calendar of antiques and collectors' markets, town and organiser websites, market guides. Future dates are worked out from each market's rule."],
 met_dp:["La base è il calendario ufficiale 2026 della Regione Veneto, controllato con i siti dei comuni, degli organizzatori e con le guide ai mercatini: dove le fonti non coincidono vale quella dell'organizzatore, e i mercatini segnalati da una sola fonte sono indicati come \"da confermare\". Le date sono calcolate dalla regola di ciascun mercatino (per esempio \"terza domenica, no agosto\"). Il numero di posteggi dà un'idea della dimensione prima della visita. I comuni a volte spostano o annullano un'edizione: prima di partire controlla sempre.","The starting point is the official 2026 calendar of the Veneto Region, cross-checked with town and organiser websites and market guides: where sources disagree the organiser wins, and markets listed by a single source are marked \"to be confirmed\". Dates are worked out from each market's rule (for example \"3rd Sunday, not in August\"). The number of pitches gives an idea of size before a visit. Towns sometimes move or cancel an edition: always check before you go."]
 });
-Object.assign(NOTE_EN,{piazzola:'If the last Sunday is Easter or Christmas, the market moves to the following Monday.',portobuffole:'Summer break to be checked: some sources say it is suspended in August only.',portogruaro:'Some sources mention a break in July and August: check before you go.',vicenza:'"Non ho l\'età": antiques, collectibles and vintage.',feltre:'"Fiera dell\'Oggetto Ritrovato": about 120 exhibitors.','mestre-midcentury':'Vintage furniture from the 70s and 80s, mid-century design, Murano glass, records, comics and vintage toys.','mestre-bricabrac':'Antiques, old and second-hand things, hobby crafts and collectibles. Hours to be checked.',marghera:'Hobbyists, crafts and second-hand.',este:'"Mercatino dei Robivecchi", the junk dealers\' market.','arqua-petrarca':'"Per le Vie del Borgo": hobby crafts and antiques.',monselice:'Hobby crafts and antiques market.',cavarzere:'"L\'Arte e l\'Antico": art and antiques.',dolo:'Antiques and curios by the historic boatyard (squero).'});
+Object.assign(NOTE_EN,{piazzola:'If the last Sunday is Easter or Christmas, the market moves to the following Monday.',portobuffole:'Summer break to be checked: some sources say it is suspended in August only.',portogruaro:'Some sources mention a break in July and August: check before you go.','mestre-bricabrac':'Hours to be checked.',cittadella:'An online guide lists it as suspended (May 2026 update): check before you go.'});
 let L='it';
 try{const v=localStorage.getItem('mv-lang');if(v==='it'||v==='en')L=v;else if(!/^it/i.test(navigator.language||'it'))L='en'}catch(e){}
 let LOC=L==='en'?'en-GB':'it-IT';
@@ -694,6 +695,7 @@ function orariOf(m){
   return s.replace(/\p{L}+/gu,w=>MONTH_EN[w]||w);
 }
 const notaOf=m=>L==='en'?(NOTE_EN[m.id]||''):m.nota;
+const merceOf=m=>m.merce?m.merce[L==='en'?1:0]:'';
 const lvl=()=>['',t('lv1'),t('lv2'),t('lv3')],lvc=['','','mid','ok'];
 const dotsHtml=v=>'<span class="dots">'+[1,2,3].map(i=>`<i${i>v?' class="e"':''}></i>`).join('')+'</span>';
 
@@ -951,6 +953,7 @@ ${phoneItems()}</div></details>`:''}</div>
 <div class="ir"><i class="ti ti-map-pin" aria-hidden="true"></i><span>${esc(m.luogo)}</span></div>
 <div class="ir"><i class="ti ti-building-store" aria-hidden="true"></i><span>${(m.pp!=null&&m.ph!=null&&m.ph>0?t('pitches_d',m.post,m.pp,m.ph):t('pitches',m.post))}</span></div>
 ${nota?`<div class="ir"><i class="ti ti-info-circle" aria-hidden="true"></i><span>${esc(nota)}</span></div>`:''}</div>
+${merceOf(m)?`<div class="dbox mer"><h3><i class="ti ti-shopping-bag" aria-hidden="true"></i>${t('merce')}</h3><p>${esc(merceOf(m))}</p>${m.merce[2]?`<p class="foot">${t('merce_g')}</p>`:''}</div>`:''}
 <div class="dbox"><h3>${t('upcoming')}</h3><ul class="dl">${dates.map(d=>`<li>${d.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</li>`).join('')||`<li>${t('none')}</li>`}</ul></div>
 ${todo?'':`<div class="dbox"><h3>${t('ratings')}</h3><div class="sub"><span>${t('goods')}</span><span>${avg(0,4)}</span></div>${rows(0,4)}<div class="sub" style="margin-top:12px"><span>${t('exp')}</span><span>${avg(4,8)}</span></div>${rows(4,8)}</div>`}
 <div class="dbox"><h3>${t('stalls')}</h3>${se.length?`<div class="sp">${se.map(([k,v])=>`<span class="t ${lvc[v]}" title="${lv[v]}">${esc(stName(k))} ${dotsHtml(v)}</span>`).join('')}</div>`:`<p class="foot" style="margin:0">${t('st_after')}</p>`}</div>

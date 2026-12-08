@@ -1,7 +1,7 @@
 /* Strassariol: funzionamento senza connessione.
    I file del sito vengono presi dalla rete quando c'e' segnale (cosi' gli aggiornamenti arrivano subito)
    e dalla copia salvata quando la rete manca. Font e icone vengono salvati alla prima visita. */
-const V='strassariol-v2';
+const V='strassariol-v3';
 const CORE=['./','index.html','dati.js','mappa.js','manifest.webmanifest','icona.svg','icona-192.png','icona-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
